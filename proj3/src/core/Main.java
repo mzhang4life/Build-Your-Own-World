@@ -8,11 +8,14 @@ import java.util.Random;
 
 import static core.Room.addRandomRoom;
 import core.Room;
+import utils.RandomUtils;
 
 public class Main {
     public static void main(String[] args) {
         int WIDTH = 50;
         final int HEIGHT = 50;
+
+        int randomRoomNum = RandomUtils.uniform(new Random(), 10, 20);
 
         TERenderer ter = new TERenderer();
         ter.initialize(WIDTH, HEIGHT);
@@ -29,11 +32,13 @@ public class Main {
         }
 
         // Add some tiles to the grid.
-        world[0][1] = Tileset.WALL;     // The # sign.
-        world[3][0] = Tileset.FLOWER;   // The pink flower.
-        world[2][2] = Tileset.MOUNTAIN; // The gray triangle.
+//        world[0][1] = Tileset.WALL;     // The # sign.
+//        world[3][0] = Tileset.FLOWER;   // The pink flower.
+//        world[2][2] = Tileset.MOUNTAIN; // The gray triangle.
 
-        addRandomRoom(world, new Random(35));
+        for (int q = 0; q < randomRoomNum; q++) {
+            addRandomRoom(world, new Random());
+        }
         ter.renderFrame(world);
     }
 }
