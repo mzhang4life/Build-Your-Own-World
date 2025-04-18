@@ -5,6 +5,9 @@ import tileengine.Tileset;
 
 import java.util.Random;
 
+//addHorizontalHallway - takes the x of one room and the x of other room for same y
+//addVerticalHallway - takes the y of one room and the y of other room for same x
+
 public class Hallway {
     public static void addHorizontalHallway(TETile[][] world, int x1, int x2, int y) {
         for (int x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) {
@@ -27,4 +30,7 @@ public class Hallway {
         addHorizontalHallway(world, center1[0], center2[0], center1[1]);
         addVerticalHallway(world, center1[1], center2[1], center2[0]);
     }
+//    public static void createLHallway(TETile[][] world, Room room1, Room room2) {
+//        if (room1)
+//    }
 }
