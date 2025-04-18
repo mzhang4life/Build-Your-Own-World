@@ -12,7 +12,7 @@ public class World {
     private static final int HEIGHT = 50;
     private static final long SEED = 2000;
 
-    public static void main(String[] args) {
+    public static void main() {
         TERenderer ter = new TERenderer();
         ter.initialize(WIDTH, HEIGHT);
 
