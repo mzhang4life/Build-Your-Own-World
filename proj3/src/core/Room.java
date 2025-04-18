@@ -10,7 +10,7 @@ import java.util.Random;
 
 public class Room {
 
-    static int WIDTH = 50;
+    static int WIDTH = 70;
     static int HEIGHT = 50;
     int numFilled = 0;
     public HashMap<TETile, Integer> tilesToRooms; //Hashmap linking each tile to it's room
@@ -19,13 +19,16 @@ public class Room {
     public int randomHeight;
     public int startX;
     public int startY;
+    public int greatestX;
+    public int greatestY;
     public Boolean willMerge = false;
+    public ArrayList<int[]> coordinates; //In format(bottom left, bottom right, top left, top right)
 
     public Room(TETile[][] world, Random rand, int numRooms) {
         numRoom = numRooms;
         tilesToRooms = new HashMap<TETile, Integer>();
-        int randomWidth = RandomUtils.uniform(rand, 4, 13);
-        int randomHeight = RandomUtils.uniform(rand, 4, 13);
+        int randomWidth = RandomUtils.uniform(rand, 6, 13);
+        int randomHeight = RandomUtils.uniform(rand, 6, 13);
         int startX = RandomUtils.uniform(rand, 1, WIDTH - randomWidth - 1);
         int startY = RandomUtils.uniform(rand, 1, HEIGHT - randomHeight - 1);
         for (int x = startX; x < startX + randomWidth; x++) {
@@ -55,11 +58,13 @@ public class Room {
                 }
             }
         }
-        ArrayList<int[]> coordinates = new ArrayList<>();
+        coordinates = new ArrayList<>();
         coordinates.add(new int[]{startX, startY});
-        coordinates.add(new int[]{startX + randomWidth, startY});
-        coordinates.add(new int[]{startX + randomWidth, startY + randomHeight});
-        coordinates.add(new int[]{startX, startY + randomHeight});
+        coordinates.add(new int[]{startX + randomWidth - 1, startY});
+        coordinates.add(new int[]{startX, startY + randomHeight - 1});
+        coordinates.add(new int[]{startX + randomWidth - 1, startY + randomHeight - 1});
+        greatestX = startX + randomWidth -1;
+        greatestY = startY + randomHeight - 1;
     }
 
     public HashMap<TETile, Integer> getTilesToRooms() {
