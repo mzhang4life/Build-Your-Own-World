@@ -23,6 +23,7 @@ public class Room {
     public int greatestY;
     public Boolean willMerge = false;
     public ArrayList<int[]> coordinates; //In format(bottom left, bottom right, top left, top right)
+    public HashMap<Integer, ArrayList> coordinatesPerRoom;
 
     public Room(TETile[][] world, Random rand, int numRooms) {
         numRoom = numRooms;
@@ -65,6 +66,13 @@ public class Room {
         coordinates.add(new int[]{startX + randomWidth - 1, startY + randomHeight - 1});
         greatestX = startX + randomWidth -1;
         greatestY = startY + randomHeight - 1;
+        //coordinatesPerRoom.put(numRoom, coordinates);
+    }
+
+    public int[] getCenter() {
+        int centerX = startX + randomWidth / 2;
+        int centerY = startY + randomHeight / 2;
+        return new int[]{centerX, centerY};
     }
 
     public HashMap<TETile, Integer> getTilesToRooms() {

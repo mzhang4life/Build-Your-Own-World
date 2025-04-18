@@ -36,7 +36,7 @@ public class World {
     }
 
     public void addRooms() {
-        totalRooms = RandomUtils.uniform(random, 10, 15);
+        totalRooms = RandomUtils.uniform(random, 20, 35);
         roomConnections = new WeightedQuickUnionUF(totalRooms);
         for (int i = 0; i < totalRooms; i++) {
             Room r = new Room(world, random, i);
@@ -47,6 +47,7 @@ public class World {
             tilesToRooms.putAll(r.getTilesToRooms());
         }
     }
+
     public void addHallways() {
         int firstRoom = RandomUtils.uniform(random, 0, totalRooms - 1);
         int secondRoom = RandomUtils.uniform(random, 0, totalRooms - 1);
@@ -55,7 +56,8 @@ public class World {
         }
 
     }
-    public int whichCorners(Room firstRoom, Room secondRoom) {
-    }
 }
+//    public int whichCorners(Room firstRoom, Room secondRoom) {
+//    }
+//}
 

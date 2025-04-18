@@ -1,15 +1,30 @@
 package core;
 
 import tileengine.TETile;
+import tileengine.Tileset;
 
 import java.util.Random;
 
 public class Hallway {
-    public static void addVerticalHallway(TETile[][] world, Random rand) {
-
+    public static void addHorizontalHallway(TETile[][] world, int x1, int x2, int y) {
+        for (int x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) {
+            if (world[x][y] != Tileset.FLOOR) {
+                world[x][y] = Tileset.FLOOR;
+            }
+        }
     }
-    public static void addHorizontallHallway(TETile[][] world, Random rand) {
-
+    public static void addVerticalHallway(TETile[][] world, int y1, int y2, int x) {
+        for (int y = Math.min(y1, y2); y<= Math.max(y1, y2); y++) {
+            if (world[x][y] != Tileset.FLOOR) {
+                world[x][y] = Tileset.FLOOR;
+            }
+        }
     }
-
+    public static void connectRooms(TETile[][] world, Room room1, Room room2) {
+        int[] center1 = room1.getCenter();
+        int[] center2 = room2.getCenter();
+        // L-shaped hallway
+        addHorizontalHallway(world, center1[0], center2[0], center1[1]);
+        addVerticalHallway(world, center1[1], center2[1], center2[0]);
+    }
 }
