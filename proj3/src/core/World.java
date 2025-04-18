@@ -24,11 +24,10 @@ public class World {
         }
 
         Random random = new Random(SEED);
-        int randomRoomNum = RandomUtils.uniform(random, 20, 40);
-        Room roomGenerator = new Room(randomRoomNum);
+        int randomRoomNum = RandomUtils.uniform(random, 25, 35);
 
         for (int i = 0; i < randomRoomNum; i++) {
-            roomGenerator.addRandomRoom(world, random, i);
+            Room r = new Room(world, random, i);
         }
         ter.renderFrame(world);
     }
