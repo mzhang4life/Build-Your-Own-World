@@ -10,7 +10,6 @@ import java.util.Random;
 public class World {
     private static final int WIDTH = 50;
     private static final int HEIGHT = 50;
-    private static final long SEED = 2000;
 
     public static void main() {
         TERenderer ter = new TERenderer();
@@ -23,8 +22,8 @@ public class World {
             }
         }
 
-        Random random = new Random(SEED);
-        int randomRoomNum = RandomUtils.uniform(random, 25, 35);
+        Random random = new Random();
+        int randomRoomNum = RandomUtils.uniform(random, 50, 65);
 
         for (int i = 0; i < randomRoomNum; i++) {
             Room r = new Room(world, random, i);

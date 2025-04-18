@@ -4,6 +4,7 @@ import tileengine.TETile;
 import tileengine.Tileset;
 import utils.RandomUtils;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
 
@@ -19,11 +20,12 @@ public class Room {
     public int startX;
     public int startY;
     public Boolean willMerge = false;
+
     public Room(TETile[][] world, Random rand, int numRooms) {
         numRoom = numRooms;
         tilesToRooms = new HashMap<TETile, Integer>();
-        int randomWidth = RandomUtils.uniform(rand, 5, 9);
-        int randomHeight = RandomUtils.uniform(rand, 5, 9);
+        int randomWidth = RandomUtils.uniform(rand, 4, 13);
+        int randomHeight = RandomUtils.uniform(rand, 4, 13);
         int startX = RandomUtils.uniform(rand, 1, WIDTH - randomWidth - 1);
         int startY = RandomUtils.uniform(rand, 1, HEIGHT - randomHeight - 1);
         for (int x = startX; x < startX + randomWidth; x++) {
@@ -53,10 +55,17 @@ public class Room {
                 }
             }
         }
+        ArrayList<int[]> coordinates = new ArrayList<>();
+        coordinates.add(new int[]{startX, startY});
+        coordinates.add(new int[]{startX + randomWidth, startY});
+        coordinates.add(new int[]{startX + randomWidth, startY + randomHeight});
+        coordinates.add(new int[]{startX, startY + randomHeight});
     }
+
     public HashMap<TETile, Integer> getTilesToRooms() {
         return tilesToRooms;
     }
-
 }
 
+//Use hashmap to store room and coordinates
+//
