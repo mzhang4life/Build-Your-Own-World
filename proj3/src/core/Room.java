@@ -20,7 +20,7 @@ public class Room {
         int startY = RandomUtils.uniform(rand, 1, HEIGHT - randomHeight - 1);
 
         for (int x = startX; x < startX + randomWidth; x++) {
-            for (int y = startY; y > startY - randomHeight; y--) {
+            for (int y = startY; y < startY + randomHeight; y++) {
                 if (world[x][y] == Tileset.WALL) {
                     world[x][y] = Tileset.FLOOR;
                     numWall = numWall - 1;
@@ -33,8 +33,10 @@ public class Room {
                     world[x][y] = Tileset.WALL;
                     numWall = numWall + 1;
                 }
-                world[x][y] = Tileset.FLOOR;
-                numFloor = numFloor + 1;
+                else {
+                    world[x][y] = Tileset.FLOOR;
+                    numFloor = numFloor + 1;
+                }
             }
         }
 
