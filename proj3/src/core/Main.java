@@ -3,19 +3,22 @@ package core;
 import tileengine.TERenderer;
 import tileengine.TETile;
 import tileengine.Tileset;
+import edu.princeton.cs.algs4.WeightedQuickUnionUF;
 
 import java.util.Random;
 
-import static core.Room.addRandomRoom;
 import core.Room;
 import utils.RandomUtils;
 
 public class Main {
     public static void main(String[] args) {
-        int WIDTH = 50;
+        final int WIDTH = 50;
         final int HEIGHT = 50;
+        final int totalTiles = 2500;
+        final int Seed = 2000;
 
-        int randomRoomNum = RandomUtils.uniform(new Random(), 10, 20);
+        int randomRoomNum = RandomUtils.uniform(new Random(), 5, 10);
+        Room rooms = new Room(randomRoomNum);
 
         TERenderer ter = new TERenderer();
         ter.initialize(WIDTH, HEIGHT);
@@ -32,12 +35,12 @@ public class Main {
         }
 
         // Add some tiles to the grid.
-//        world[0][1] = Tileset.WALL;     // The # sign.
-//        world[3][0] = Tileset.FLOWER;   // The pink flower.
-//        world[2][2] = Tileset.MOUNTAIN; // The gray triangle.
+        world[0][1] = Tileset.WALL;     // The # sign.
+        world[3][0] = Tileset.FLOWER;   // The pink flower.
+        world[2][2] = Tileset.MOUNTAIN; // The gray triangle.
 
         for (int q = 0; q < randomRoomNum; q++) {
-            addRandomRoom(world, new Random());
+            rooms.addRandomRoom(world, new Random(), q);
         }
         ter.renderFrame(world);
     }
