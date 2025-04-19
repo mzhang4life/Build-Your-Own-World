@@ -10,12 +10,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
 
-import static core.Hallway.addHorizontalHallway;
-import static core.Hallway.connectRooms;
+import static core.Hallway.*;
 
 public class World {
     private static final int WIDTH = 70;
-    private static final int HEIGHT = 50;
+    private static final int HEIGHT = 30;
     public WeightedQuickUnionUF roomConnections;
     public HashMap<TETile, Integer> tilesToRooms;
     public TERenderer ter;
@@ -23,6 +22,7 @@ public class World {
     public Random random;
     public int totalRooms;
     public ArrayList<Room> rooms;
+    long SEED = 126703255182987310L;
 
     public World() {
         rooms = new ArrayList<>();
@@ -35,11 +35,11 @@ public class World {
                 world[x][y] = Tileset.NOTHING;
             }
         }
-        random = new Random();
+        random = new Random(SEED);
     }
 
     public void addRooms() {
-        totalRooms = RandomUtils.uniform(random, 20, 35);
+        totalRooms = RandomUtils.uniform(random, 10, 20);
         roomConnections = new WeightedQuickUnionUF(totalRooms);
         for (int i = 0; i < totalRooms; i++) {
             Room r = new Room(world, random, i);
@@ -53,7 +53,7 @@ public class World {
     }
 
     public void addHallways() {
-        for (int i = 0; i < totalRooms; i++) {
+        for (int i = 0; i <= totalRooms+3; i++) {
             int firstRoom = RandomUtils.uniform(random, 0, totalRooms - 1);
             int secondRoom = RandomUtils.uniform(random, 0, totalRooms - 1);
             while (firstRoom == secondRoom) {
@@ -63,6 +63,9 @@ public class World {
             Room r2 = rooms.get(secondRoom);
             connectRooms(world, r1, r2);
         }
+    }
+    public void addWall() {
+        addWalls(world);
     }
 }
 //    public int whichCorners(Room firstRoom, Room secondRoom) {
