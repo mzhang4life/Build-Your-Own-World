@@ -9,7 +9,7 @@ public class Main {
         World world = new World();
         world.addRooms();
         world.addHallways();
-        world.addWall();
+//        world.addWall();
         world.ter.renderFrame(world.world);
     }
 }

@@ -38,7 +38,6 @@ public class Hallway {
             if (world[x][y] == Tileset.FLOOR && world[x-1][y] == Tileset.NOTHING) {
 //                world[x-1][y] = Tileset.WALL;
             }
-
         }
     }
     public static void connectRooms(TETile[][] world, Room room1, Room room2) {
@@ -48,24 +47,25 @@ public class Hallway {
         addHorizontalHallway(world, center1[0], center2[0], center1[1]);
         addVerticalHallway(world, center1[1], center2[1], center2[0]);
     }
-    public static void addWalls(TETile[][] world) {
-        for (int x = 0; x < WIDTH; x++) {
-            for (int y = 0; y < HEIGHT; y++) {
-                if (world[x][y] == Tileset.FLOOR && world[x+1][y] !=  Tileset.FLOOR) {
-                    world[x+1][y] = Tileset.WALL;
-                }
-                if (world[x][y] == Tileset.FLOOR && world[x-1][y] !=  Tileset.FLOOR) {
-                    world[x-1][y] = Tileset.WALL;
-                }
-                if (world[x][y] == Tileset.FLOOR && world[x][y-1] !=  Tileset.FLOOR) {
-                    world[x][y-1] = Tileset.WALL;
-                }
-                if (world[x][y] == Tileset.FLOOR && world[x][y+1] !=  Tileset.FLOOR) {
-                    world[x][y+1] = Tileset.WALL;
-                }
-            }
-        }
-    }
+
+//    public static void addWalls(TETile[][] world) {
+//        for (int x = 0; x < WIDTH; x++) {
+//            for (int y = 0; y < HEIGHT; y++) {
+//                if (world[x][y] == Tileset.FLOOR && world[x+1][y] !=  Tileset.FLOOR) {
+//                    world[x+1][y] = Tileset.WALL;
+//                }
+//                if (world[x][y] == Tileset.FLOOR && world[x-1][y] !=  Tileset.FLOOR) {
+//                    world[x-1][y] = Tileset.WALL;
+//                }
+//                if (world[x][y] == Tileset.FLOOR && world[x][y-1] !=  Tileset.FLOOR) {
+//                    world[x][y-1] = Tileset.WALL;
+//                }
+//                if (world[x][y] == Tileset.FLOOR && world[x][y+1] !=  Tileset.FLOOR) {
+//                    world[x][y+1] = Tileset.WALL;
+//                }
+//            }
+//        }
+//    }
 //    public static void createLHallway(TETile[][] world, Room room1, Room room2) {
 //        if (room1)
 //    }

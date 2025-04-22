@@ -22,6 +22,7 @@ public class World {
     public Random random;
     public int totalRooms;
     public ArrayList<Room> rooms;
+    public HashMap<Integer, int[]> centerCoordinates;
     long SEED = 126703255182987310L;
 
     public World() {
@@ -53,7 +54,7 @@ public class World {
     }
 
     public void addHallways() {
-        for (int i = 0; i <= totalRooms+3; i++) {
+        for (int i = 0; i <= totalRooms; i++) {
             int firstRoom = RandomUtils.uniform(random, 0, totalRooms - 1);
             int secondRoom = RandomUtils.uniform(random, 0, totalRooms - 1);
             while (firstRoom == secondRoom) {
@@ -64,9 +65,9 @@ public class World {
             connectRooms(world, r1, r2);
         }
     }
-    public void addWall() {
-        addWalls(world);
-    }
+//    public void addWall() {
+//        addWalls(world);
+//    }
 }
 //    public int whichCorners(Room firstRoom, Room secondRoom) {
 //    }
