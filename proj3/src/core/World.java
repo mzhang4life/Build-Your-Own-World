@@ -49,7 +49,7 @@ public class World {
             }
             rooms.add(r);
             if (rooms.size() > 1) {
-                connectRooms(world, rooms.getLast(), rooms.get(rooms.size()-2));
+//                connectRooms(world, rooms.getLast(), rooms.get(rooms.size()-2));
             }
             tilesToRooms.putAll(r.getTilesToRooms());
         }
