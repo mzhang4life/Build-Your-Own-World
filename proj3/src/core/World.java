@@ -44,11 +44,13 @@ public class World {
         roomConnections = new WeightedQuickUnionUF(totalRooms);
         for (int i = 0; i < totalRooms; i++) {
             Room r = new Room(world, random, i);
-//            connectRooms(world, r, r-1);
             while (r.willMerge) {
                 r = new Room(world, random, i);
             }
             rooms.add(r);
+            if (rooms.size() > 1) {
+                connectRooms(world, rooms.getLast(), rooms.get(rooms.size()-2));
+            }
             tilesToRooms.putAll(r.getTilesToRooms());
         }
     }

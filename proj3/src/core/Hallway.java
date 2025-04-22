@@ -14,14 +14,14 @@ public class Hallway {
         for (int x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) {
             if (world[x][y] != Tileset.FLOOR) {
                 world[x][y] = Tileset.FLOOR;
-//                world[x][y - 1] = Tileset.WALL;
-//                world[x][y + 1] = Tileset.WALL;
+                world[x][y - 1] = Tileset.WALL;
+                world[x][y + 1] = Tileset.WALL;
             }
             if (world[x][y] == Tileset.FLOOR && world[x][y+1] == Tileset.NOTHING) {
-//                world[x][y+1] = Tileset.WALL;
+                world[x][y+1] = Tileset.WALL;
             }
             if (world[x][y] == Tileset.FLOOR && world[x][y-1] == Tileset.NOTHING) {
-//                world[x][y-1] = Tileset.WALL;
+                world[x][y-1] = Tileset.WALL;
             }
         }
     }
@@ -29,14 +29,14 @@ public class Hallway {
         for (int y = Math.min(y1, y2); y<= Math.max(y1, y2); y++) {
             if (world[x][y] != Tileset.FLOOR) {
                 world[x][y] = Tileset.FLOOR;
-//                world[x-1][y] = Tileset.WALL;
-//                world[x+1][y] = Tileset.WALL;
+                world[x-1][y] = Tileset.WALL;
+                world[x+1][y] = Tileset.WALL;
             }
             if (world[x][y] == Tileset.FLOOR && world[x+1][y] == Tileset.NOTHING) {
-//                world[x+1][y] = Tileset.WALL;
+                world[x+1][y] = Tileset.WALL;
             }
             if (world[x][y] == Tileset.FLOOR && world[x-1][y] == Tileset.NOTHING) {
-//                world[x-1][y] = Tileset.WALL;
+                world[x-1][y] = Tileset.WALL;
             }
         }
     }
