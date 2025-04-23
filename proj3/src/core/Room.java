@@ -28,8 +28,8 @@ public class Room {
     public Room(TETile[][] world, Random rand, int numRooms) {
         numRoom = numRooms;
         tilesToRooms = new HashMap<TETile, Integer>();
-        randomWidth = RandomUtils.uniform(rand, 6, 10);
-        randomHeight = RandomUtils.uniform(rand, 6, 10);
+        randomWidth = RandomUtils.uniform(rand, 8, 12);
+        randomHeight = RandomUtils.uniform(rand, 8, 12);
         startX = RandomUtils.uniform(rand, 1, WIDTH - randomWidth - 1);
         startY = RandomUtils.uniform(rand, 1, HEIGHT - randomHeight - 1);
 

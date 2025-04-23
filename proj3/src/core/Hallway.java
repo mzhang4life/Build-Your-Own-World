@@ -44,9 +44,25 @@ public class Hallway {
     public static void connectRooms(TETile[][] world, Room room1, Room room2) {
         int[] center1 = room1.getCenter();
         int[] center2 = room2.getCenter();
-        // L-shaped hallway
-        addHorizontalHallway(world, center1[0], center2[0], center1[1]);
-        addVerticalHallway(world, center1[1], center2[1], center2[0]);
+        addHorizontalHallway(world, center1[0], center2[0], center1[1]); //draw a horizontal hallway using center1's y-coordinate
+        addVerticalHallway(world, center1[1], center2[1], center2[0]); //draw a vertical hallway using center2's x-coordinate
+    }
+    public static boolean checkHallway(TETile[][] world, int[] center1, int[] center2) {
+        int maxX = Math.max(center1[0], center2[0]);
+        int minX = Math.min(center1[0], center2[0]);
+        int minY = Math.min(center1[1], center2[1]);
+        int maxY = Math.max(center1[1], center2[1]);
+        for (int x = minX; x <= maxX; x++) {
+            if (world[x][center1[1]] != Tileset.NOTHING) {
+                return false;
+            }
+        }
+        for (int y = minY; y <= maxY; y++) {
+            if (world[y][center2[0]] != Tileset.NOTHING) {
+                return false;
+            }
+        }
+        return true;
     }
     public static void addWalls(TETile[][] world) {
         for (int x = 0; x < WIDTH; x++) {
