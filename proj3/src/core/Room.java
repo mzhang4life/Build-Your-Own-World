@@ -80,6 +80,7 @@ public class Room {
         greatestX = startX + randomWidth - 1;
         greatestY = startY + randomHeight - 1;
         //coordinatesPerRoom.put(numRoom, coordinates);
+
     }
 
     public int[] getCenter() {
@@ -87,7 +88,6 @@ public class Room {
         int centerY = startY + randomHeight / 2;
         return new int[]{centerX, centerY};
     }
-
 
     public HashMap<TETile, Integer> getTilesToRooms() {
         return tilesToRooms;
