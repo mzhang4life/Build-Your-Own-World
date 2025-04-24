@@ -23,9 +23,9 @@ public class World {
     public int totalRooms;
     public ArrayList<Room> rooms;
     public HashMap<Integer, int[]> centerCoordinates;
-    long SEED = 126703255182987310L;
+    public ArrayList<Integer> roomsAdded;
 
-    public World() {
+    public World(long seed) {
         rooms = new ArrayList<>();
         tilesToRooms = new HashMap<TETile, Integer>();
         ter = new TERenderer();
@@ -36,7 +36,7 @@ public class World {
                 world[x][y] = Tileset.NOTHING;
             }
         }
-        random = new Random(SEED);
+        random = new Random(seed);
     }
 
     public void addRooms() {
@@ -55,23 +55,31 @@ public class World {
         }
     }
 
+
+
     public void addHallways() {
-        for (int i = 0; i <= totalRooms; i++) {
-            int firstRoom = RandomUtils.uniform(random, 0, totalRooms - 1);
-            int secondRoom = RandomUtils.uniform(random, 0, totalRooms - 1);
+        roomsAdded = new ArrayList<>();
+        for (int j = 0; j <= totalRooms; j++) {
+            int firstRoom = RandomUtils.uniform(random, 0, totalRooms);
+            roomsAdded.add(firstRoom);
+            int secondRoom = RandomUtils.uniform(random, 0, totalRooms);
+            roomsAdded.add(secondRoom);
             while (firstRoom == secondRoom) {
-                secondRoom = RandomUtils.uniform(random, 0, totalRooms - 1);
+                secondRoom = RandomUtils.uniform(random, 0, totalRooms);
             }
             Room r1 = rooms.get(firstRoom);
             Room r2 = rooms.get(secondRoom);
             connectRooms(world, r1, r2);
         }
     }
-//    public void addWall() {
-//        addWalls(world);
-//    }
+
+    public void addWall() {
+        addWalls(world);
+    }
 }
 //    public int whichCorners(Room firstRoom, Room secondRoom) {
 //    }
 //}
+
+// kruskal's with extra hallways
 

@@ -57,11 +57,11 @@ public class Room {
             for (int x = startX; x < startX + randomWidth; x++) {
                 for (int y = startY; y < startY + randomHeight; y++) {
                     if (x == startX || x == startX + randomWidth - 1) { //if we are in columns that are the edge of the room, add a wall
-                        world[x][y] = Tileset.WALL;
+//                        world[x][y] = Tileset.WALL;
                         tilesToRooms.put(world[x][y], numRoom);
                         numFilled += 1;
                     } else if (y == startY || y == startY + randomHeight - 1) { //if we are in rows that are the edge of the room, add a wall
-                        world[x][y] = Tileset.WALL;
+//                        world[x][y] = Tileset.WALL;
                         tilesToRooms.put(world[x][y], numRoom);
                         numFilled += 1;
                     } else {
