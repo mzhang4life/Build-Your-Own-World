@@ -29,7 +29,7 @@ public class World {
     long SEED = 126703255182987310L;
 
 
-    public World() {
+    public World(long SEED) {
         rooms = new ArrayList<>();
         tilesToRooms = new HashMap<TETile, Integer>();
         ter = new TERenderer();
