@@ -92,15 +92,4 @@ public class Room {
     public HashMap<TETile, Integer> getTilesToRooms() {
         return tilesToRooms;
     }
-
-    public void generateAvatar(TETile[][] world) {
-        for (int x = startX; x < startX + randomWidth; x++) {
-            for (int y = startY; y < startY + randomHeight; y++) {
-                if (world[x][y] == Tileset.FLOOR) {
-                    world[x][y] = Tileset.AVATAR;
-                    break;
-                }
-            }
-        }
-    }
 }
