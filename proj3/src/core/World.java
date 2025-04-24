@@ -26,7 +26,7 @@ public class World {
     public ArrayList<Integer> connected;
     public ArrayList<Integer> toBeConnected;
     public ArrayList<int[]> centers;
-    long SEED = 3932444719234613781L;
+    long SEED = 126703255182987310L;
 
 
     public World() {
@@ -54,6 +54,10 @@ public class World {
             rooms.add(r);
             tilesToRooms.putAll(r.getTilesToRooms());
         }
+        centers = new ArrayList<>();
+        for (Room r : rooms) {
+            centers.add(r.getCenter());
+        }
     }
 
     public void addHallways() {
@@ -63,36 +67,27 @@ public class World {
             toBeConnected.add(x);
         }
         while (roomConnections.count() != 1) {
-            int firstRoomIndex = RandomUtils.uniform(random, 0, Math.max(1, connected.size()));
-            int secondRoomIndex = RandomUtils.uniform(random, 0, toBeConnected.size());
             int firstRoom = 0;
-            int secondRoom = toBeConnected.get(secondRoomIndex);
             if (!connected.isEmpty()) {
-                firstRoom = connected.get(firstRoomIndex);
+                firstRoom = connected.getLast();
             }
-                Room r1 = rooms.get(firstRoom);
-                Room r2 = rooms.get(secondRoom);
-                connectRooms(world, r1, r2);
+            int secondRoom = getMinDistance(firstRoom, toBeConnected);
+            Room r1 = rooms.get(firstRoom);
+            Room r2 = rooms.get(secondRoom);
+            connectRooms(world, r1, r2);
             roomConnections.union(firstRoom, secondRoom);
             connected.add(secondRoom);
-            toBeConnected.remove(secondRoomIndex);
+            toBeConnected.remove((Integer) secondRoom);
             if (connected.isEmpty()) {
                 connected.add(0);
                 toBeConnected.removeFirst();
             }
         }
     }
-    public ArrayList<int[]> centerArray() {
-        centers = new ArrayList<>();
-        for (Room r : rooms) {
-            centers.add(r.getCenter());
-        }
-        return centers;
-    }
-    public int determineDistance(int[] center1, int[] center2) {
+    public int determineDistance(int[] center1, int[] center2) { //gets distance between centers
         return Math.abs(center1[0] - center2[0]) + Math.abs(center1[1] - center2[1]);
     }
-    public int getMinDistance(int initialRoom, ArrayList<Integer> needToConnect) {
+    public int getMinDistance(int initialRoom, ArrayList<Integer> needToConnect) { //returns roomNumber of closest room
         ArrayList<Integer> distances = new ArrayList<>();
         ArrayList<Integer> distances2 = new ArrayList<>();
         for (int roomNumber : needToConnect) {
@@ -100,12 +95,14 @@ public class World {
             distances2.add(determineDistance(centers.get(initialRoom), centers.get(roomNumber)));
         }
         distances2.sort(null);
+        int y = 0;
         for (int x = 0; x < distances2.size(); x++) {
+            y = x;
             if (distances.get(x).equals(distances2.getFirst())) {
-                return needToConnect.get(x);
+                break;
             }
         }
-        return needToConnect.getFirst();
+        return needToConnect.get(y);
 
     }
 }
