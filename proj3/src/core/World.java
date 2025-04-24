@@ -26,8 +26,6 @@ public class World {
     public ArrayList<Integer> connected;
     public ArrayList<Integer> toBeConnected;
     public ArrayList<int[]> centers;
-    long SEED = 126703255182987310L;
-
 
     public World(long SEED) {
         rooms = new ArrayList<>();
@@ -42,6 +40,7 @@ public class World {
         }
         random = new Random(SEED);
     }
+
 
     public void addRooms() {
         totalRooms = RandomUtils.uniform(random, 10, 20);
@@ -105,5 +104,9 @@ public class World {
         return needToConnect.get(y);
 
     }
+
+//    public void addAvatar() {
+//        generateAvatar(world);
+//    }
 }
 

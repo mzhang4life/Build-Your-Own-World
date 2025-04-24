@@ -80,6 +80,7 @@ public class Room {
         greatestX = startX + randomWidth - 1;
         greatestY = startY + randomHeight - 1;
         //coordinatesPerRoom.put(numRoom, coordinates);
+
     }
 
     public int[] getCenter() {
@@ -88,8 +89,18 @@ public class Room {
         return new int[]{centerX, centerY};
     }
 
-
     public HashMap<TETile, Integer> getTilesToRooms() {
         return tilesToRooms;
+    }
+
+    public void generateAvatar(TETile[][] world) {
+        for (int x = startX; x < startX + randomWidth; x++) {
+            for (int y = startY; y < startY + randomHeight; y++) {
+                if (world[x][y] == Tileset.FLOOR) {
+                    world[x][y] = Tileset.AVATAR;
+                    break;
+                }
+            }
+        }
     }
 }
