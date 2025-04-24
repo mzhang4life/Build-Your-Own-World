@@ -1,5 +1,7 @@
 package core;
 
+import edu.princeton.cs.algs4.StdDraw;
+
 import java.util.HashMap;
 import java.util.Random;
 
@@ -11,7 +13,19 @@ public class Main {
         World world = new World(12);
         world.addRooms();
         world.addHallways();
-        world.ter.renderFrame(world.world);
+        char k;
+        while (true) {
+            world.getTileLabel();
+                if(StdDraw.hasNextKeyTyped()) {
+                    if (StdDraw.nextKeyTyped()=='q') {
+                        System.exit(0);
+                        break;
+                    }
+                }
+            world.ter.renderFrame(world.world);
+            }
+
+        }
     }
-}
+
 

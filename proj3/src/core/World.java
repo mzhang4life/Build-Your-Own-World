@@ -1,5 +1,6 @@
 package core;
 
+import edu.princeton.cs.algs4.StdDraw;
 import edu.princeton.cs.algs4.WeightedQuickUnionUF;
 import tileengine.TERenderer;
 import tileengine.TETile;
@@ -41,6 +42,8 @@ public class World {
             }
         }
         random = new Random(SEED);
+        StdDraw.setXscale(0, WIDTH);
+        StdDraw.setYscale(0, HEIGHT);
     }
 
     public void addRooms() {
@@ -104,6 +107,13 @@ public class World {
         }
         return needToConnect.get(y);
 
+    }
+    public void getTileLabel() {
+        TETile current = world[(int) Math.floor(StdDraw.mouseX())][(int) Math.floor(StdDraw.mouseY())];
+        StdDraw.setPenColor(StdDraw.WHITE);
+        StdDraw.textLeft(1, HEIGHT - 1, current.description());
+        StdDraw.show();
+        StdDraw.pause(10);
     }
 }
 
