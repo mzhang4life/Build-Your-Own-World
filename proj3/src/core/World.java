@@ -31,6 +31,9 @@ public class World {
 
 
     public World(long SEED) {
+        StdDraw.clear();
+        StdDraw.setXscale(0, WIDTH);
+        StdDraw.setYscale(0, HEIGHT);
         rooms = new ArrayList<>();
         tilesToRooms = new HashMap<TETile, Integer>();
         ter = new TERenderer();
@@ -42,8 +45,6 @@ public class World {
             }
         }
         random = new Random(SEED);
-        StdDraw.setXscale(0, WIDTH);
-        StdDraw.setYscale(0, HEIGHT);
     }
 
     public void addRooms() {
@@ -109,11 +110,13 @@ public class World {
 
     }
     public void getTileLabel() {
+        StdDraw.setXscale(0, WIDTH);
+        StdDraw.setYscale(0, HEIGHT);
         TETile current = world[(int) Math.floor(StdDraw.mouseX())][(int) Math.floor(StdDraw.mouseY())];
         StdDraw.setPenColor(StdDraw.WHITE);
-        StdDraw.textLeft(1, HEIGHT - 1, current.description());
+        StdDraw.textLeft(1, HEIGHT - 1 , current.description());
         StdDraw.show();
-        StdDraw.pause(10);
+        StdDraw.pause(5);
     }
 }
 

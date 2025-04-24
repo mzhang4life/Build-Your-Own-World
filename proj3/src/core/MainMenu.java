@@ -9,17 +9,17 @@ public class MainMenu {
     public static long mainMenuStart() {
 
         StdDraw.setCanvasSize(800, 600);
-        StdDraw.setXscale(0, 600);
-        StdDraw.setYscale(0, 400);
+        StdDraw.setXscale(0, 700);
+        StdDraw.setYscale(0, 300);
         StdDraw.clear(StdDraw.BLACK);
 
         String[] menuItems = {"(N) New Game", "(L) Load Game", "(Q) Quit Game"};
         String csText = "CS 61B: BYOW";
         String enterSeed = "Enter seed followed by S";
 
-        double x = 300;
-        double y = 300;
-        double spacing = 50;
+        double x = 350;
+        double y = 250;
+        double spacing = 40;
 
         StdDraw.setFont(new Font("Arial", Font.BOLD, 30));
 

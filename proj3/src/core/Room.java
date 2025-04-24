@@ -79,7 +79,6 @@ public class Room {
         coordinates.add(new int[]{startX + randomWidth - 1, startY + randomHeight - 1});
         greatestX = startX + randomWidth - 1;
         greatestY = startY + randomHeight - 1;
-        //coordinatesPerRoom.put(numRoom, coordinates);
     }
 
     public int[] getCenter() {
