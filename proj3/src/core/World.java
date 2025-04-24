@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.Random;
 
 import static core.Hallway.*;
+import static edu.princeton.cs.algs4.StdOut.print;
 
 public class World {
     private static final int WIDTH = 70;
@@ -27,7 +28,7 @@ public class World {
     public ArrayList<Integer> connected;
     public ArrayList<Integer> toBeConnected;
     public ArrayList<int[]> centers;
-    long SEED = 126703255182987310L;
+//    long SEED = 126703255182987310L;
 
 
     public World(long SEED) {
@@ -115,5 +116,47 @@ public class World {
         StdDraw.show();
         StdDraw.pause(10);
     }
-}
 
+    public void createAvatar() {
+        Room room1 = rooms.get(1);
+        Avatar avatarSpot = new Avatar(room1.getCenter());
+        world[room1.getCenter()[0]][room1.getCenter()[1]] = Tileset.AVATAR;
+
+        if (StdDraw.hasNextKeyTyped()) {
+            print(StdDraw.nextKeyTyped());
+            char key = StdDraw.nextKeyTyped();
+            if (key == 'w' || key == 'W') {
+                world[avatarSpot.getX()][avatarSpot.getY()] = Tileset.FLOOR;
+                avatarSpot.y += 1;
+                world[avatarSpot.getX()][avatarSpot.getY()] = Tileset.AVATAR;
+            }
+        }
+
+        public void changeDirection(char key) {
+            if (key == 'w' || key == 'W') {
+                world[avatarSpot.getX()][avatarSpot.getY()] = Tileset.FLOOR;
+                avatarSpot.y += 1;
+                world[avatarSpot.getX()][avatarSpot.getY()] = Tileset.AVATAR;
+            }
+
+        }
+
+
+
+//        else if (direction == 's' | direction == 'S') {
+//            world[avatarVar.getX()][avatarVar.getY()] = Tileset.FLOOR;
+//            y -= 1;
+//            world[avatarVar.getX()][avatarVar.getY()] = Tileset.AVATAR;
+//        }
+//        else if (direction == 'a' | direction == 'A') {
+//            world[this.x][this.y] = Tileset.FLOOR;
+//            x -= 1;
+//            world[this.x][this.y] = Tileset.AVATAR;
+//        }
+//        else if (direction == 'd' | direction == 'D') {
+//            world[this.x][this.y] = Tileset.FLOOR;
+//            x +=1;
+//            world[this.x][this.y] = Tileset.AVATAR;
+//        }
+    }
+}
