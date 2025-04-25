@@ -32,6 +32,7 @@ public class World {
     private Avatar avatarSpot;
 
     public World(long SEED) {
+        StdDraw.clear();
         rooms = new ArrayList<>();
         tilesToRooms = new HashMap<TETile, Integer>();
         ter = new TERenderer();
@@ -43,8 +44,6 @@ public class World {
             }
         }
         random = new Random(SEED);
-        StdDraw.setXscale(0, WIDTH);
-        StdDraw.setYscale(0, HEIGHT);
     }
 
     public void addRooms() {
@@ -114,7 +113,7 @@ public class World {
         StdDraw.setPenColor(StdDraw.WHITE);
         StdDraw.textLeft(1, HEIGHT - 1, current.description());
         StdDraw.show();
-        StdDraw.pause(10);
+        StdDraw.pause(5);
     }
 
     public void createAvatar() {
@@ -164,8 +163,8 @@ public class World {
                     System.exit(0);
                 }
                 changeDirection(key);
-                ter.renderFrame(world);
             }
+            ter.renderFrame(world);
         }
     }
 }

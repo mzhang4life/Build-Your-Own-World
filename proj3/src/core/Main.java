@@ -9,15 +9,18 @@ import static edu.princeton.cs.algs4.StdOut.print;
 
 
 public class Main {
+    private static final int WIDTH = 70;
+    private static final int HEIGHT = 30;
     public static void main(String[] args) {
-//        MainMenu menu = new MainMenu();
-//        World world = new World(menu.mainMenuStart());
-        World world = new World(12);
+        MainMenu menu = new MainMenu();
+        World world = new World(menu.mainMenuStart());
+        //World world = new World(12);
+        //StdDraw.setXscale(0, WIDTH);
+        //StdDraw.setYscale(0, HEIGHT);
         world.addRooms();
         world.addHallways();
         world.playGame();
 
-//        while (true) {
 //            if (StdDraw.hasNextKeyTyped()) {
 //                char key = StdDraw.nextKeyTyped();
 //                world.changeDirection(key);
