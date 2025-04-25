@@ -6,11 +6,11 @@ import java.awt.*;
 
 public class MainMenu {
 
-    public static long mainMenuStart() {
+    public static String mainMenuStart() {
 
         StdDraw.setCanvasSize(800, 600);
-        StdDraw.setXscale(0, 70);
-        StdDraw.setYscale(0, 30);
+        StdDraw.setXscale(0, 69);
+        StdDraw.setYscale(0, 29);
         StdDraw.clear(StdDraw.BLACK);
 
         String[] menuItems = {"(N) New Game", "(L) Load Game", "(Q) Quit Game"};
@@ -37,27 +37,26 @@ public class MainMenu {
         char key;
         while (true) {
             if (StdDraw.hasNextKeyTyped()) {
-                key = StdDraw.nextKeyTyped();
-                if (key == 'N' | key == 'n') {
+                key = Character.toLowerCase(StdDraw.nextKeyTyped());
+                if (key == 'n') {
                     return enterSeedScreen();
                 }
-                else if (key == 'L' | key == 'l') {
+                else if (key == 'l') {
                     System.out.println("Load Game selected.");
-                    break;
+                    return "load";
                 }
-                else if (key == 'Q' | key == 'q') {
+                else if (key == 'q') {
                     System.exit(0);
                 }
             }
         }
-        return 0;
     }
-    public static long enterSeedScreen() {
+    public static String enterSeedScreen() {
         String seed = "";
         StdDraw.clear(StdDraw.BLACK);
         StdDraw.setPenColor(StdDraw.WHITE);
         StdDraw.setFont(new Font("Arial", Font.BOLD, 25));
-        StdDraw.text(30, 20, "Enter Seed (digits), then press S to start:");
+        StdDraw.text(30, 20, "Enter Seed (digits), then press s to continue:");
         StdDraw.show();
 
         while (true) {
@@ -68,18 +67,27 @@ public class MainMenu {
                     seed += key;
                 } else if (key == 's' || key == 'S') {
                     StdDraw.clear();
-                    long seedVal = Long.parseLong(seed);
-                    System.out.println("Seed entered: " + seedVal);
-                    return seedVal;
+                    System.out.println("Seed entered: " + seed);
+                    return seed;
                 }
 
                 StdDraw.clear(StdDraw.BLACK);
                 StdDraw.setPenColor(StdDraw.WHITE);
                 StdDraw.setFont(new Font("Arial", Font.BOLD, 25));
-                StdDraw.text(30, 20, "Enter Seed (digits), then press S to start:");
+                StdDraw.text(30, 20, "Enter Seed (digits), then press s to continue:");
                 StdDraw.text(30, 10, seed);
                 StdDraw.show();
             }
         }
     }
-}
+    public static void informationScreen() {
+        StdDraw.clear(StdDraw.BLACK);
+        StdDraw.setPenColor(StdDraw.WHITE);
+        StdDraw.setFont(new Font("Arial", Font.BOLD, 25));
+        StdDraw.text(30, 25, "w: up, s: down, a: left, d: right");
+        StdDraw.text(30, 20, ":q to quit and save");
+        StdDraw.text(30, 15, "press s to start");
+        StdDraw.show();
+        }
+    }
+

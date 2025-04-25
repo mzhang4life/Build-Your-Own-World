@@ -31,10 +31,8 @@ public class World {
     public ArrayList<Integer> toBeConnected;
     public ArrayList<int[]> centers;
     public long WorldSEED;
-    private static Avatar avatarSpot;
+    public static Avatar avatarSpot;
     public boolean toggle;
-    public static String filename = "progress.txt";
-    public static File file = new File(filename);
 
 
     public World(long SEED) {
@@ -164,10 +162,10 @@ public class World {
         StdDraw.pause(20);
     }
 
-    public void createAvatar() {
+    public void createAvatar(int[] coors) {
         Room room1 = rooms.get(1);
-        avatarSpot = new Avatar(room1.getCenter());
-        world[room1.getCenter()[0]][room1.getCenter()[1]] = Tileset.AVATAR;
+        avatarSpot = new Avatar(coors);
+        world[coors[0]][coors[1]] = Tileset.AVATAR;
     }
 
     public void changeDirection(char key) {
@@ -195,13 +193,10 @@ public class World {
         world[avatarSpot.getX()][avatarSpot.getY()] = Tileset.AVATAR;
     }
 
-    public void playGame() {
-        ter = new TERenderer();
-        ter.initialize(WIDTH, HEIGHT);
+    /*public void playGame() {
         createAvatar();
         ter.renderFrame(world);
-
-        char k;
+        char prevKey = ' ';
         World filteredWorld = new World(world);
 
         while (true) {
@@ -209,9 +204,12 @@ public class World {
             while (StdDraw.hasNextKeyTyped()) {
                 char key = StdDraw.nextKeyTyped();
                 key = Character.toLowerCase(key);
-                if (key == 'q') {
+                if (key == 'q' && prevKey == ':') {
                     Out out = new Out(filename);
-                    out.print(seed);
+                    out.print(WorldSEED);
+                    out.print(" " + avatarSpot.getX());
+                    out.print(" " + avatarSpot.getY());
+                    out.close();
                     System.exit(0);
                 }
                 changeDirection(key);
@@ -222,6 +220,7 @@ public class World {
                 else if (key == 't') {
                     toggle = false;
                 }
+                prevKey = key;
             }
             if (toggle) {
                 ter.renderFrame(filteredWorld.world);
@@ -230,5 +229,5 @@ public class World {
             }
 
         }
-    }
+    }*/
 }
