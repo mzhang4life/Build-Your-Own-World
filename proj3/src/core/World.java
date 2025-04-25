@@ -1,5 +1,6 @@
 package core;
 
+import edu.princeton.cs.algs4.Out;
 import edu.princeton.cs.algs4.StdDraw;
 import edu.princeton.cs.algs4.WeightedQuickUnionUF;
 import tileengine.TERenderer;
@@ -7,6 +8,7 @@ import tileengine.TETile;
 import tileengine.Tileset;
 import utils.RandomUtils;
 
+import java.io.File;
 import java.sql.Array;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -28,10 +30,16 @@ public class World {
     public ArrayList<Integer> connected;
     public ArrayList<Integer> toBeConnected;
     public ArrayList<int[]> centers;
-//    long SEED = 126703255182987310L;
-    private Avatar avatarSpot;
+    public long WorldSEED;
+    private static Avatar avatarSpot;
+    public boolean toggle;
+    public static String filename = "progress.txt";
+    public static File file = new File(filename);
+
 
     public World(long SEED) {
+        WorldSEED = SEED;
+        StdDraw.clear();
         rooms = new ArrayList<>();
         tilesToRooms = new HashMap<TETile, Integer>();
         ter = new TERenderer();
@@ -43,8 +51,29 @@ public class World {
             }
         }
         random = new Random(SEED);
-        StdDraw.setXscale(0, WIDTH);
-        StdDraw.setYscale(0, HEIGHT);
+    }
+    public World(TETile[][] prevWorld) {
+        StdDraw.clear();
+        world = new TETile[WIDTH][HEIGHT];
+        for (int x = 0; x < WIDTH; x++) {
+            for (int y = 0; y < HEIGHT; y++) {
+                world[x][y] = Tileset.NOTHING;
+            }
+        }
+        int top = Math.min(HEIGHT - 1, avatarSpot.getY() + 5);
+        int bottom = Math.max(0, avatarSpot.getY() - 5);
+        int right = Math.min(WIDTH - 1, avatarSpot.getX() + 5);
+        int left = Math.max(0, avatarSpot.getX() - 5);
+        int[] avatarCoords = new int[]{avatarSpot.getX(), avatarSpot.getY()};
+        for (int x = left; x <= right; x++) {
+            for (int y = bottom; y <= top; y++) {
+                int[] coords = new int[]{x, y};
+                if (determineDistance(avatarCoords, coords) <= 5) {
+                    world[x][y] = prevWorld[x][y];
+                }
+            }
+
+        }
     }
 
     public void addRooms() {
@@ -109,12 +138,30 @@ public class World {
         return needToConnect.get(y);
 
     }
+    public int getMaxDistance(int initialRoom, ArrayList<Integer> needToConnect) { //returns roomNumber of closest room
+        ArrayList<Integer> distances = new ArrayList<>();
+        ArrayList<Integer> distances2 = new ArrayList<>();
+        for (int roomNumber : needToConnect) {
+            distances.add(determineDistance(centers.get(initialRoom), centers.get(roomNumber)));
+            distances2.add(determineDistance(centers.get(initialRoom), centers.get(roomNumber)));
+        }
+        distances2.sort(null);
+        int y = 0;
+        for (int x = 0; x < distances2.size(); x++) {
+            y = x;
+            if (distances.get(x).equals(distances2.getLast())) {
+                break;
+            }
+        }
+        return needToConnect.get(y);
+
+    }
     public void getTileLabel() {
         TETile current = world[(int) Math.floor(StdDraw.mouseX())][(int) Math.floor(StdDraw.mouseY())];
         StdDraw.setPenColor(StdDraw.WHITE);
         StdDraw.textLeft(1, HEIGHT - 1, current.description());
         StdDraw.show();
-        StdDraw.pause(10);
+        StdDraw.pause(20);
     }
 
     public void createAvatar() {
@@ -128,19 +175,19 @@ public class World {
         int y = avatarSpot.getY();
         world[x][y] = Tileset.FLOOR;
 
-        if (key == 'w' || key == 'W') {
+        if (key == 'w') {
             if (world[x][y + 1] != Tileset.WALL) {
                 avatarSpot.y += 1;
             }
-        } else if (key == 's' || key == 'S') {
-            if (world[x][y -1 ] != Tileset.WALL) {
+        } else if (key == 's') {
+            if (world[x][y-1] != Tileset.WALL) {
                 avatarSpot.y -= 1;
             }
-        } else if (key == 'a' || key == 'A') {
+        } else if (key == 'a') {
             if (world[x - 1][y] != Tileset.WALL) {
                 avatarSpot.x -= 1;
             }
-        } else if (key == 'd' || key == 'D') {
+        } else if (key == 'd') {
             if (world[x + 1][y] != Tileset.WALL) {
                 avatarSpot.x += 1;
             }
@@ -155,17 +202,33 @@ public class World {
         ter.renderFrame(world);
 
         char k;
+        World filteredWorld = new World(world);
 
         while (true) {
             getTileLabel();
-            if (StdDraw.hasNextKeyTyped()) {
+            while (StdDraw.hasNextKeyTyped()) {
                 char key = StdDraw.nextKeyTyped();
-                if (key == 'q' || key == 'Q') {
+                key = Character.toLowerCase(key);
+                if (key == 'q') {
+                    Out out = new Out(filename);
+                    out.print(seed);
                     System.exit(0);
                 }
                 changeDirection(key);
+                if ((key == 't' && !toggle) || (key != 't' && toggle)) {
+                    toggle = true;
+                    filteredWorld = new World(world);
+                }
+                else if (key == 't') {
+                    toggle = false;
+                }
+            }
+            if (toggle) {
+                ter.renderFrame(filteredWorld.world);
+            } else {
                 ter.renderFrame(world);
             }
+
         }
     }
 }

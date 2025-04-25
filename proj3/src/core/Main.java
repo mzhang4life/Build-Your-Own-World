@@ -9,33 +9,13 @@ import static edu.princeton.cs.algs4.StdOut.print;
 
 
 public class Main {
+    private static final int WIDTH = 70;
+    private static final int HEIGHT = 30;
     public static void main(String[] args) {
-//        MainMenu menu = new MainMenu();
-//        World world = new World(menu.mainMenuStart());
-        World world = new World(1202002);
+        MainMenu menu = new MainMenu();
+        World world = new World(menu.mainMenuStart());
         world.addRooms();
         world.addHallways();
         world.playGame();
-
-//        while (true) {
-//            if (StdDraw.hasNextKeyTyped()) {
-//                char key = StdDraw.nextKeyTyped();
-//                world.changeDirection(key);
-//                world.ter.renderFrame(world.world);
-//            }
-//        }
-
-//        char k;
-//
-//        while (true) {
-//            world.getTileLabel();
-//                if(StdDraw.hasNextKeyTyped()) {
-//                    if (StdDraw.nextKeyTyped()=='q') {
-//                        System.exit(0);
-//                        break;
-//                    }
-//                }
-//            world.ter.renderFrame(world.world);
-//            }
         }
     }
