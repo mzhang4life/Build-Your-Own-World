@@ -1,6 +1,5 @@
 package core;
 
-import edu.princeton.cs.algs4.Out;
 import edu.princeton.cs.algs4.StdDraw;
 import edu.princeton.cs.algs4.WeightedQuickUnionUF;
 import tileengine.TERenderer;
@@ -9,7 +8,6 @@ import tileengine.Tileset;
 import utils.RandomUtils;
 
 import java.io.File;
-import java.sql.Array;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
@@ -31,7 +29,7 @@ public class World {
     public ArrayList<Integer> toBeConnected;
     public ArrayList<int[]> centers;
     public long WorldSEED;
-    private static Avatar avatarSpot;
+    public Avatar avatarSpot;
     public boolean toggle;
     public static String filename = "progress.txt";
     public static File file = new File(filename);
@@ -166,7 +164,7 @@ public class World {
         StdDraw.pause(20);
     }
 
-    public void createAvatar() {
+    public void createAvatar(int[] ints) {
         Room room1 = rooms.get(1);
         avatarSpot = new Avatar(room1.getCenter());
         world[room1.getCenter()[0]][room1.getCenter()[1]] = Tileset.AVATAR;
@@ -211,54 +209,54 @@ public class World {
         world[avatarSpot.getX()][avatarSpot.getY()] = Tileset.AVATAR;
     }
 
-    private void showWinScreen() {
+    public void showWinScreen() {
         StdDraw.clear(StdDraw.BLACK);
-        StdDraw.setPenColor(StdDraw.WHITE);
+        StdDraw.setPenColor(StdDraw.YELLOW);
         StdDraw.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 40));
-        StdDraw.text(WIDTH / 2.0, HEIGHT / 2.0, "You Win!");
+        StdDraw.text(WIDTH / 2.0, HEIGHT / 2.0, "YOU WIN!");
         StdDraw.show();
         StdDraw.pause(5000);
         System.exit(0);
     }
 
-    public void playGame() {
-        ter = new TERenderer();
-        ter.initialize(WIDTH, HEIGHT);
-        createAvatar();
-        addCoins();
-        ter.renderFrame(world);
-
-        char k;
-        World filteredWorld = new World(world);
-
-        while (true) {
-            getTileLabel();
-            while (StdDraw.hasNextKeyTyped()) {
-                char key = StdDraw.nextKeyTyped();
-                key = Character.toLowerCase(key);
-                if (key == 'q') {
-                    Out out = new Out(filename);
-//                    out.print(seed);
-                    System.exit(0);
-                }
-                changeDirection(key);
-                if ((key == 't' && !toggle) || (key != 't' && toggle)) {
-                    toggle = true;
-                    filteredWorld = new World(world);
-                } else if (key == 't') {
-                    toggle = false;
-                }
-            }
-            if (toggle) {
-                ter.renderFrame(filteredWorld.world);
-            } else {
-                ter.renderFrame(world);
-            }
-
-            if (collectedCoins == totalCoins) {
-                showWinScreen();
-                break;
-            }
-        }
-    }
+//    public void playGame() {
+//        ter = new TERenderer();
+//        ter.initialize(WIDTH, HEIGHT);
+//        createAvatar();
+//        addCoins();
+//        ter.renderFrame(world);
+//
+//        char k;
+//        World filteredWorld = new World(world);
+//
+//        while (true) {
+//            getTileLabel();
+//            while (StdDraw.hasNextKeyTyped()) {
+//                char key = StdDraw.nextKeyTyped();
+//                key = Character.toLowerCase(key);
+//                if (key == 'q') {
+//                    Out out = new Out(filename);
+////                    out.print(seed);
+//                    System.exit(0);
+//                }
+//                changeDirection(key);
+//                if ((key == 't' && !toggle) || (key != 't' && toggle)) {
+//                    toggle = true;
+//                    filteredWorld = new World(world);
+//                } else if (key == 't') {
+//                    toggle = false;
+//                }
+//            }
+//            if (toggle) {
+//                ter.renderFrame(filteredWorld.world);
+//            } else {
+//                ter.renderFrame(world);
+//            }
+//
+//            if (collectedCoins == totalCoins) {
+//                showWinScreen();
+//                break;
+//            }
+//        }
+//    }
 }

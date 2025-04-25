@@ -34,6 +34,7 @@ public class Main {
                     map.addRooms();
                     map.addHallways();
                     map.createAvatar(new int[]{Integer.parseInt(arr[1]), Integer.parseInt(arr[2])});
+                    map.addCoins();
                 }
             }
         }
@@ -43,6 +44,7 @@ public class Main {
             map.addRooms();
             map.addHallways();
             map.createAvatar(map.rooms.getFirst().getCenter());
+            map.addCoins();
         }
         MainMenu.informationScreen();
         while (true) {
@@ -67,8 +69,8 @@ public class Main {
                 if (key == 'q' && prevKey == ':') {
                     Out out = new Out(filename);
                     out.print(WorldSEED);
-                    out.print(" " + World.avatarSpot.getX());
-                    out.print(" " + World.avatarSpot.getY());
+                    out.print(" " + map.avatarSpot.getX());
+                    out.print(" " + map.avatarSpot.getY());
                     out.close();
                     System.exit(0);
                 }
@@ -88,6 +90,10 @@ public class Main {
                 map.ter.renderFrame(map.world);
             }
 
+            if (map.collectedCoins == map.totalCoins) {
+                map.showWinScreen();
+                break;
+            }
         }
     }
 }
