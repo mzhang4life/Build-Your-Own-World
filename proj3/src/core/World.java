@@ -29,7 +29,7 @@ public class World {
     public ArrayList<Integer> toBeConnected;
     public ArrayList<int[]> centers;
 //    long SEED = 126703255182987310L;
-
+    private Avatar avatarSpot;
 
     public World(long SEED) {
         rooms = new ArrayList<>();
@@ -119,44 +119,53 @@ public class World {
 
     public void createAvatar() {
         Room room1 = rooms.get(1);
-        Avatar avatarSpot = new Avatar(room1.getCenter());
+        avatarSpot = new Avatar(room1.getCenter());
         world[room1.getCenter()[0]][room1.getCenter()[1]] = Tileset.AVATAR;
+    }
 
-        if (StdDraw.hasNextKeyTyped()) {
-            print(StdDraw.nextKeyTyped());
-            char key = StdDraw.nextKeyTyped();
-            if (key == 'w' || key == 'W') {
-                world[avatarSpot.getX()][avatarSpot.getY()] = Tileset.FLOOR;
+    public void changeDirection(char key) {
+        int x = avatarSpot.getX();
+        int y = avatarSpot.getY();
+        world[x][y] = Tileset.FLOOR;
+
+        if (key == 'w' || key == 'W') {
+            if (world[x][y + 1] != Tileset.WALL) {
                 avatarSpot.y += 1;
-                world[avatarSpot.getX()][avatarSpot.getY()] = Tileset.AVATAR;
+            }
+        } else if (key == 's' || key == 'S') {
+            if (world[x][y -1 ] != Tileset.WALL) {
+                avatarSpot.y -= 1;
+            }
+        } else if (key == 'a' || key == 'A') {
+            if (world[x - 1][y] != Tileset.WALL) {
+                avatarSpot.x -= 1;
+            }
+        } else if (key == 'd' || key == 'D') {
+            if (world[x + 1][y] != Tileset.WALL) {
+                avatarSpot.x += 1;
             }
         }
+        world[avatarSpot.getX()][avatarSpot.getY()] = Tileset.AVATAR;
+    }
 
-        public void changeDirection(char key) {
-            if (key == 'w' || key == 'W') {
-                world[avatarSpot.getX()][avatarSpot.getY()] = Tileset.FLOOR;
-                avatarSpot.y += 1;
-                world[avatarSpot.getX()][avatarSpot.getY()] = Tileset.AVATAR;
+    public void playGame() {
+        ter = new TERenderer();
+        ter.initialize(WIDTH, HEIGHT);
+        createAvatar();
+        ter.renderFrame(world);
+
+        char k;
+
+        while (true) {
+            getTileLabel();
+            if (StdDraw.hasNextKeyTyped()) {
+                char key = StdDraw.nextKeyTyped();
+                if (key == 'q' || key == 'Q') {
+                    System.exit(0);
+                }
+                changeDirection(key);
+                ter.renderFrame(world);
             }
-
         }
-
-
-
-//        else if (direction == 's' | direction == 'S') {
-//            world[avatarVar.getX()][avatarVar.getY()] = Tileset.FLOOR;
-//            y -= 1;
-//            world[avatarVar.getX()][avatarVar.getY()] = Tileset.AVATAR;
-//        }
-//        else if (direction == 'a' | direction == 'A') {
-//            world[this.x][this.y] = Tileset.FLOOR;
-//            x -= 1;
-//            world[this.x][this.y] = Tileset.AVATAR;
-//        }
-//        else if (direction == 'd' | direction == 'D') {
-//            world[this.x][this.y] = Tileset.FLOOR;
-//            x +=1;
-//            world[this.x][this.y] = Tileset.AVATAR;
-//        }
     }
 }

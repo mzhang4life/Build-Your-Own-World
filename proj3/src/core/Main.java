@@ -15,25 +15,27 @@ public class Main {
         World world = new World(12);
         world.addRooms();
         world.addHallways();
-        world.createAvatar();
-        char k;
-        if (StdDraw.hasNextKeyTyped()) {
-            char key = StdDraw.nextKeyTyped();
-            print(StdDraw.nextKeyTyped());
-            changeDirection(key, )
-        }
+        world.playGame();
 
-        while (true) {
-            world.getTileLabel();
-                if(StdDraw.hasNextKeyTyped()) {
-                    if (StdDraw.nextKeyTyped()=='q') {
-                        System.exit(0);
-                        break;
-                    }
-                }
-            world.ter.renderFrame(world.world);
-            }
-        }
+//        while (true) {
+//            if (StdDraw.hasNextKeyTyped()) {
+//                char key = StdDraw.nextKeyTyped();
+//                world.changeDirection(key);
+//                world.ter.renderFrame(world.world);
+//            }
+//        }
 
+//        char k;
+//
+//        while (true) {
+//            world.getTileLabel();
+//                if(StdDraw.hasNextKeyTyped()) {
+//                    if (StdDraw.nextKeyTyped()=='q') {
+//                        System.exit(0);
+//                        break;
+//                    }
+//                }
+//            world.ter.renderFrame(world.world);
+//            }
+        }
     }
-
