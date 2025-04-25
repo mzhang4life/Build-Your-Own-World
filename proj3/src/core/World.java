@@ -35,6 +35,8 @@ public class World {
     public boolean toggle;
     public static String filename = "progress.txt";
     public static File file = new File(filename);
+    public int totalCoins;
+    public int collectedCoins;
 
 
     public World(long SEED) {
@@ -170,6 +172,16 @@ public class World {
         world[room1.getCenter()[0]][room1.getCenter()[1]] = Tileset.AVATAR;
     }
 
+    public void addCoins() {
+        totalCoins = 0;
+        collectedCoins = 0;
+        for (int i = 2; i < rooms.size(); i++) {
+            Room roomCoin = rooms.get(i);
+            world[roomCoin.getCenter()[0]][roomCoin.getCenter()[1]] = Tileset.COIN;
+            totalCoins += 1;
+        }
+    }
+
     public void changeDirection(char key) {
         int x = avatarSpot.getX();
         int y = avatarSpot.getY();
@@ -192,13 +204,28 @@ public class World {
                 avatarSpot.x += 1;
             }
         }
+        if (world[avatarSpot.getX()][avatarSpot.getY()] == Tileset.COIN) {
+            collectedCoins += 1;
+            print(collectedCoins);
+        }
         world[avatarSpot.getX()][avatarSpot.getY()] = Tileset.AVATAR;
+    }
+
+    private void showWinScreen() {
+        StdDraw.clear(StdDraw.BLACK);
+        StdDraw.setPenColor(StdDraw.WHITE);
+        StdDraw.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 40));
+        StdDraw.text(WIDTH / 2.0, HEIGHT / 2.0, "You Win!");
+        StdDraw.show();
+        StdDraw.pause(5000);
+        System.exit(0);
     }
 
     public void playGame() {
         ter = new TERenderer();
         ter.initialize(WIDTH, HEIGHT);
         createAvatar();
+        addCoins();
         ter.renderFrame(world);
 
         char k;
@@ -211,15 +238,14 @@ public class World {
                 key = Character.toLowerCase(key);
                 if (key == 'q') {
                     Out out = new Out(filename);
-                    out.print(seed);
+//                    out.print(seed);
                     System.exit(0);
                 }
                 changeDirection(key);
                 if ((key == 't' && !toggle) || (key != 't' && toggle)) {
                     toggle = true;
                     filteredWorld = new World(world);
-                }
-                else if (key == 't') {
+                } else if (key == 't') {
                     toggle = false;
                 }
             }
@@ -229,6 +255,10 @@ public class World {
                 ter.renderFrame(world);
             }
 
+            if (collectedCoins == totalCoins) {
+                showWinScreen();
+                break;
+            }
         }
     }
 }
