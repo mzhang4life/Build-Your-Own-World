@@ -29,7 +29,7 @@ public class World {
     public ArrayList<Integer> toBeConnected;
     public ArrayList<int[]> centers;
     public long WorldSEED;
-    public Avatar avatarSpot;
+    public static Avatar avatarSpot;
     public boolean toggle;
     public static String filename = "progress.txt";
     public static File file = new File(filename);
