@@ -86,9 +86,17 @@ public class MainMenu {
         StdDraw.setFont(new Font("Arial", Font.BOLD, 25));
         StdDraw.text(30, 25, "collect all coins to win");
         StdDraw.text(30, 20, "w: up, s: down, a: left, d: right");
-        StdDraw.text(30, 15, ":q to quit and save");
+        StdDraw.text(30, 15, "t to toggle, :q to quit and save");
         StdDraw.text(30, 10, "press s to start");
         StdDraw.show();
         }
+    public static void cannotLoad() {
+        StdDraw.clear(StdDraw.BLACK);
+        StdDraw.setPenColor(StdDraw.WHITE);
+        StdDraw.setFont(new Font("Arial", Font.BOLD, 25));
+        StdDraw.text(30, 20, "You have no save files");
+        StdDraw.text(30, 10, "press b to return to the main menu");
+        StdDraw.show();
+    }
     }
 

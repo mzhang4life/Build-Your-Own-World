@@ -216,6 +216,5 @@ public class World {
         StdDraw.text(WIDTH / 2.0, HEIGHT / 2.0, "YOU WIN!");
         StdDraw.show();
         StdDraw.pause(5000);
-        System.exit(0);
     }
 }

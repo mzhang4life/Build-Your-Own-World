@@ -18,37 +18,51 @@ public class Main {
     public static World map;
     public static String filename = "progress.txt";
     public static File file = new File(filename);
+    public static Out out;
     public static String input;
     public static long WorldSEED;
     public static boolean toggle = false;
     public static void main(String[] args) {
-        input = MainMenu.mainMenuStart();
-        if (input.equals("load")) {
-            if(file.exists()) {
-                In in = new In(file);
-                if (in.hasNextLine()) {
-                    String savedStr = in.readLine();
-                    String[] arr = savedStr.split(" ");
-                    WorldSEED = Long.parseLong(arr[0]);
-                    map = new World(WorldSEED);
-                    map.addRooms();
-                    map.addHallways();
-                    map.addCoins();
-                    map.createAvatar(new int[] {Integer.parseInt(arr[1]), Integer.parseInt(arr[2])});
-                    for (int x = 3; x < arr.length; x++) {
-                        map.changeDirection(arr[x].charAt(0));
+        while (true) {
+            input = MainMenu.mainMenuStart();
+            if (input.equals("load")) {
+                if (file.exists()) {
+                    In in = new In(file);
+                    if (in.hasNextLine()) {
+                        String savedStr = in.readLine();
+                        String[] arr = savedStr.split(" ");
+                        WorldSEED = Long.parseLong(arr[0]);
+                        map = new World(WorldSEED);
+                        map.addRooms();
+                        map.addHallways();
+                        map.addCoins();
+                        map.createAvatar(new int[]{Integer.parseInt(arr[1]), Integer.parseInt(arr[2])});
+                        for (int x = 3; x < arr.length; x++) {
+                            map.changeDirection(arr[x].charAt(0));
+                        }
+                        in.close();
+                        break;
                     }
-                    in.close();
+                } else {
+                    MainMenu.cannotLoad();
+                    while (true) {
+                        if (StdDraw.hasNextKeyTyped()) {
+                            char key = Character.toLowerCase(StdDraw.nextKeyTyped());
+                            if (key == 'b') {
+                                break;
+                            }
+                        }
+                    }
                 }
+            } else {
+                WorldSEED = Long.parseLong(input);
+                map = new World(WorldSEED);
+                map.addRooms();
+                map.addHallways();
+                map.createAvatar(map.rooms.getFirst().getCenter());
+                map.addCoins();
+                break;
             }
-        }
-        else {
-            WorldSEED = Long.parseLong(input);
-            map = new World(WorldSEED);
-            map.addRooms();
-            map.addHallways();
-            map.createAvatar(map.rooms.getFirst().getCenter());
-            map.addCoins();
         }
         MainMenu.informationScreen();
         while (true) {
@@ -65,10 +79,24 @@ public class Main {
         map.ter.renderFrame(map.world);
         char prevKey = ' ';
         World filteredWorld = new World(map.world);
-        Out out = new Out(filename);
-        out.print(WorldSEED);
-        out.print(" " + World.avatarSpot.getX());
-        out.print(" " + World.avatarSpot.getY());
+        if(file.exists()) {
+            In in1 = new In(file);
+            if (in1.hasNextLine()) {
+                String savedStr = in1.readLine();
+                String[] arr = savedStr.split(" ");
+                out = new Out(filename);
+                out.print(arr[0]);
+                for (int x = 1; x < arr.length; x++) {
+                    out.print(" " + arr[x]);
+                }
+            }
+        }
+        else {
+            out = new Out(filename);
+            out.print(WorldSEED);
+            out.print(" " + World.avatarSpot.getX());
+            out.print(" " + World.avatarSpot.getY());
+        }
         while (true) {
             map.getTileLabel();
             while (StdDraw.hasNextKeyTyped()) {
@@ -86,16 +114,6 @@ public class Main {
                  else if (key == 'a') {
                      out.print(" a");
                 }
-                /*switch (key) {
-                    case ('w'):
-                        out.print(" w");
-                    case ('d'):
-                        out.print(" d");
-                    case ('s'):
-                        out.print(" s");
-                    case ('a'):
-                        out.print(" a");
-                }*/
                 if (key == 'q' && prevKey == ':') {
                     out.close();
                     System.exit(0);
@@ -118,6 +136,7 @@ public class Main {
 
             if (map.collectedCoins == map.totalCoins) {
                 map.showWinScreen();
+                System.exit(0);
                 break;
             }
         }
