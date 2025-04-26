@@ -33,8 +33,12 @@ public class Main {
                     map = new World(WorldSEED);
                     map.addRooms();
                     map.addHallways();
-                    map.createAvatar(new int[]{Integer.parseInt(arr[1]), Integer.parseInt(arr[2])});
                     map.addCoins();
+                    map.createAvatar(new int[] {Integer.parseInt(arr[1]), Integer.parseInt(arr[2])});
+                    for (int x = 3; x < arr.length; x++) {
+                        map.changeDirection(arr[x].charAt(0));
+                    }
+                    in.close();
                 }
             }
         }
@@ -61,16 +65,38 @@ public class Main {
         map.ter.renderFrame(map.world);
         char prevKey = ' ';
         World filteredWorld = new World(map.world);
+        Out out = new Out(filename);
+        out.print(WorldSEED);
+        out.print(" " + World.avatarSpot.getX());
+        out.print(" " + World.avatarSpot.getY());
         while (true) {
             map.getTileLabel();
             while (StdDraw.hasNextKeyTyped()) {
                 char key = StdDraw.nextKeyTyped();
                 key = Character.toLowerCase(key);
+                if (key == 'w') {
+                    out.print(" w");
+                }
+                else if (key == 'd') {
+                    out.print(" d");
+                }
+                else if (key == 's') {
+                    out.print(" s");
+                }
+                 else if (key == 'a') {
+                     out.print(" a");
+                }
+                /*switch (key) {
+                    case ('w'):
+                        out.print(" w");
+                    case ('d'):
+                        out.print(" d");
+                    case ('s'):
+                        out.print(" s");
+                    case ('a'):
+                        out.print(" a");
+                }*/
                 if (key == 'q' && prevKey == ':') {
-                    Out out = new Out(filename);
-                    out.print(WorldSEED);
-                    out.print(" " + map.avatarSpot.getX());
-                    out.print(" " + map.avatarSpot.getY());
                     out.close();
                     System.exit(0);
                 }
