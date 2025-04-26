@@ -21,7 +21,7 @@ public class Main {
     public static Out out;
     public static String input;
     public static long WorldSEED;
-    public static boolean toggle = false;
+    public static boolean toggle = true;
     public static void main(String[] args) {
         while (true) {
             input = MainMenu.mainMenuStart();

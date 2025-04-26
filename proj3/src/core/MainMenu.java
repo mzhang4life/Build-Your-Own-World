@@ -86,7 +86,7 @@ public class MainMenu {
         StdDraw.setFont(new Font("Arial", Font.BOLD, 25));
         StdDraw.text(30, 25, "collect all coins to win");
         StdDraw.text(30, 20, "w: up, s: down, a: left, d: right");
-        StdDraw.text(30, 15, "t to toggle, :q to quit and save");
+        StdDraw.text(30, 15, "t to toggle FOV, :q to quit and save");
         StdDraw.text(30, 10, "press s to start");
         StdDraw.show();
         }

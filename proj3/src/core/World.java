@@ -7,6 +7,7 @@ import tileengine.TETile;
 import tileengine.Tileset;
 import utils.RandomUtils;
 
+import java.awt.*;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -159,6 +160,7 @@ public class World {
     public void getTileLabel() {
         TETile current = world[(int) Math.floor(StdDraw.mouseX())][(int) Math.floor(StdDraw.mouseY())];
         StdDraw.setPenColor(StdDraw.WHITE);
+        StdDraw.setFont(new Font("Arial", Font.BOLD, 15));
         StdDraw.textLeft(1, HEIGHT - 1, current.description());
         StdDraw.show();
         StdDraw.pause(20);
@@ -173,7 +175,7 @@ public class World {
     public void addCoins() {
         totalCoins = 0;
         collectedCoins = 0;
-        for (int i = 2; i < rooms.size(); i++) {
+        for (int i = 1; i < rooms.size(); i++) {
             Room roomCoin = rooms.get(i);
             world[roomCoin.getCenter()[0]][roomCoin.getCenter()[1]] = Tileset.COIN;
             totalCoins += 1;
