@@ -167,7 +167,7 @@ public class World {
     }
 
     public void createAvatar(int[] ints) {
-        Room room1 = rooms.get(1);
+        Room room1 = rooms.get(0);
         avatarSpot = new Avatar(room1.getCenter());
         world[room1.getCenter()[0]][room1.getCenter()[1]] = Tileset.AVATAR;
     }
