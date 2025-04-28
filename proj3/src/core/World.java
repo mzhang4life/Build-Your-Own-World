@@ -158,7 +158,10 @@ public class World {
 
     }
     public void getTileLabel() {
-        TETile current = world[(int) Math.floor(StdDraw.mouseX())][(int) Math.floor(StdDraw.mouseY())];
+        if ((int) Math.floor(StdDraw.mouseX()) == 70) {
+
+        }
+        TETile current = world[(int) Math.floor(StdDraw.mouseX())][Math.min((int) Math.floor(StdDraw.mouseY()), 29)];
         StdDraw.setPenColor(StdDraw.WHITE);
         StdDraw.setFont(new Font("Arial", Font.BOLD, 15));
         StdDraw.textLeft(1, HEIGHT - 1, current.description());

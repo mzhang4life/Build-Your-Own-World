@@ -9,8 +9,8 @@ public class MainMenu {
     public static String mainMenuStart() {
 
         StdDraw.setCanvasSize(800, 600);
-        StdDraw.setXscale(0, 69);
-        StdDraw.setYscale(0, 29);
+        StdDraw.setXscale(0, 70);
+        StdDraw.setYscale(0, 30);
         StdDraw.clear(StdDraw.BLACK);
 
         String[] menuItems = {"(N) New Game", "(L) Load Game", "(Q) Quit Game"};
