@@ -156,7 +156,6 @@ public class Main {
 
             if (map.collectedCoins == map.totalCoins) {
                 map.showWinScreen();
-                //out.print(" win");
                 System.exit(0);
                 break;
             }

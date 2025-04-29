@@ -12,6 +12,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
+import java.util.TreeSet;
 
 import static core.Hallway.*;
 import static edu.princeton.cs.algs4.StdOut.print;
@@ -66,12 +67,55 @@ public class World {
         int right = Math.min(WIDTH - 1, avatarSpot.getX() + 5);
         int left = Math.max(0, avatarSpot.getX() - 5);
         int[] avatarCoords = new int[]{avatarSpot.getX(), avatarSpot.getY()};
-        for (int x = left; x <= right; x++) {
-            for (int y = bottom; y <= top; y++) {
-                int[] coords = new int[]{x, y};
-                if (determineDistance(avatarCoords, coords) <= 5) {
-                    world[x][y] = prevWorld[x][y];
-                }
+        TreeSet<Integer> visited = new TreeSet<>();
+        graphTraversal(prevWorld, avatarCoords[0], avatarCoords[1], top, bottom, right, left, true, true, true, true, avatarCoords, visited);
+    }
+    public void graphTraversal(TETile[][] prevWorld, int x, int y, int top, int bottom, int right, int left, Boolean goingRight, Boolean goingLeft, Boolean goingUp, Boolean goingDown, int[] avatarCoords, TreeSet<Integer> visited) {
+        Boolean goRight = goingRight;
+        Boolean goLeft = goingLeft;
+        Boolean goUp = goingUp;
+        Boolean goDown = goingDown;
+        if (visited.contains(WIDTH * y + x)) {
+            return;
+        }
+        if (determineDistance(avatarCoords, new int[]{x, y}) <= 3) {
+            world[x][y] = prevWorld[x][y];
+            visited.add(WIDTH * y + x);
+            if (x == right || prevWorld[x][y].description().equals("wall")) {
+                goRight = false;
+                goLeft = false;
+                goUp = false;
+                goDown = false;
+            }
+            if (x == left || prevWorld[x][y].description().equals("wall")) {
+                goRight = false;
+                goLeft = false;
+                goUp = false;
+                goDown = false;
+            }
+            if (y == top || prevWorld[x][y].description().equals("wall")) {
+                goRight = false;
+                goLeft = false;
+                goUp = false;
+                goDown = false;
+            }
+            if (y == bottom || prevWorld[x][y].description().equals("wall")) {
+                goRight = false;
+                goLeft = false;
+                goUp = false;
+                goDown = false;
+            }
+            if (goRight) {
+                graphTraversal(prevWorld, x + 1, y, top, bottom, right, left, goRight, goLeft, goUp, goDown, avatarCoords, visited);
+            }
+            if (goLeft) {
+                graphTraversal(prevWorld, x - 1, y, top, bottom, right, left, goRight, goLeft, goUp, goDown, avatarCoords, visited);
+            }
+            if (goUp) {
+                graphTraversal(prevWorld, x, y + 1, top, bottom, right, left, goRight, goLeft, goUp, goDown, avatarCoords, visited);
+            }
+            if (goDown) {
+                graphTraversal(prevWorld, x, y - 1, top, bottom, right, left, goRight, goLeft, goUp, goDown, avatarCoords, visited);
             }
 
         }
