@@ -39,7 +39,7 @@ public class Main {
                         map.addRooms();
                         map.addHallways();
                         map.addCoins();
-                        map.createAvatar(new int[]{Integer.parseInt(arr[1]), Integer.parseInt(arr[2])});
+                        map.createAvatar();
                         for (int x = 3; x < arr.length; x++) {
                             map.changeDirection(arr[x].charAt(0));
                         }
@@ -62,7 +62,7 @@ public class Main {
                 map = new World(WorldSEED);
                 map.addRooms();
                 map.addHallways();
-                map.createAvatar(map.rooms.getFirst().getCenter());
+                map.createAvatar();
                 map.addCoins();
                 break;
             }

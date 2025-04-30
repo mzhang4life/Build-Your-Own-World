@@ -202,10 +202,7 @@ public class World {
 
     }
     public void getTileLabel() {
-        if ((int) Math.floor(StdDraw.mouseX()) == 70) {
-
-        }
-        TETile current = world[(int) Math.floor(StdDraw.mouseX())][Math.min((int) Math.floor(StdDraw.mouseY()), 29)];
+        TETile current = world[Math.min((int) Math.floor(StdDraw.mouseX()), 69)][Math.min((int) Math.floor(StdDraw.mouseY()), 29)];
         StdDraw.setPenColor(StdDraw.WHITE);
         StdDraw.setFont(new Font("Arial", Font.BOLD, 15));
         StdDraw.textLeft(1, HEIGHT - 1, current.description());
@@ -213,8 +210,8 @@ public class World {
         StdDraw.pause(20);
     }
 
-    public void createAvatar(int[] ints) {
-        Room room1 = rooms.get(0);
+    public void createAvatar() {
+        Room room1 = rooms.getFirst();
         avatarSpot = new Avatar(room1.getCenter());
         world[room1.getCenter()[0]][room1.getCenter()[1]] = Tileset.AVATAR;
     }
